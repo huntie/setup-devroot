@@ -90,7 +90,8 @@ while [ $# -gt 0 ]; do
         '                which scripts/pull has just synced.' \
         '                Errors if the branch exists anywhere. On a shared repo the' \
         '                name gets the branch prefix: git config devroot.branchPrefix,' \
-        '                else <you>/.' \
+        '                else <you>/. Refused in a Sapling checkout of a shared repo,' \
+        '                which takes no named branch.' \
         '  --sapling     Commit to this checkout with sl, as git config' \
         '                devroot.vcs=sapling does: sets it in the checkout'\''s local' \
         '                config, so it sticks on this machine.' \
@@ -365,17 +366,24 @@ ensure_config rerere.enabled true
 # The prefix a new branch takes: devroot.branchPrefix when set, else <you>/ on
 # a shared repo, where origin is canonical and not the user's. Empty on a fork.
 branch_prefix() {
-  local prefix
+  local prefix me
   prefix=$(git -C "$dir" config --get devroot.branchPrefix || true)
-  if [ -z "$prefix" ] && have_gh && ! git -C "$dir" remote get-url upstream > /dev/null 2>&1; then
-    local me
-    me=$(gh api user --jq .login)
-    case "$(git -C "$dir" remote get-url origin)" in
-      *[:/]"$me"/*) ;;
-      *) prefix="$me/" ;;
-    esac
+  if [ -z "$prefix" ] && me=$(shared_repo_login); then
+    prefix="$me/"
   fi
   printf '%s' "$prefix"
+}
+
+# Prints the user's login on a shared repo, and fails anywhere else or without gh.
+shared_repo_login() {
+  have_gh || return 1
+  ! git -C "$dir" remote get-url upstream > /dev/null 2>&1 || return 1
+  local me
+  me=$(gh api user --jq .login)
+  case "$(git -C "$dir" remote get-url origin)" in
+    *[:/]"$me"/*) return 1 ;;
+  esac
+  printf '%s' "$me"
 }
 
 # sl runs from inside the checkout: when it refreshes its copy of the git
@@ -428,6 +436,10 @@ if [ -n "$PR" ]; then
     (cd "$dir" && gh pr checkout "$PR")
   fi
 elif [ -n "$BRANCH" ] && [ "$NEW" -eq 1 ]; then
+  if [ "$(git -C "$dir" config --get devroot.vcs || true)" = "sapling" ] && shared_repo_login > /dev/null; then
+    echo "checkout: ${dir#"$ROOT"/} is a Sapling checkout of a shared repo, which takes no named branch — commit drafts with sl on top of the synced default branch, and submit with scripts/sl-stack-submit" >&2
+    exit 1
+  fi
   if [ -n "$(git -C "$dir" branch --all --list "$BRANCH" "*/$BRANCH")" ]; then
     echo "checkout: branch '$BRANCH' already exists — drop --new to land on it" >&2
     exit 1
