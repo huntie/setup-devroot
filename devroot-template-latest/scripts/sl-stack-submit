@@ -69,9 +69,11 @@ me=$(sl config ui.username | sed -n 's/.*<\(.*\)>.*/\1/p')
   exit 1
 }
 
+me_global=$(git config --global user.email || true)
+
 refuse=0
 while read -r node author url; do
-  if [ "$author" != "$me" ]; then
+  if [ "$author" != "$me" ] && [ "$author" != "$me_global" ]; then
     echo "sl-stack-submit: $node is by $author" >&2
     refuse=1
   fi
