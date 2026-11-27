@@ -85,6 +85,8 @@ while [ $# -gt 0 ]; do
         'when the repo is not yours, and sets the git config gh stack needs. A #pr or' \
         '@branch suffix then checks out that ref, parking any uncommitted work first as' \
         'a "WIP <date>" commit; a PR inside a stack comes down with its stack.' \
+        'In a Sapling checkout of a shared repo, #pr imports the PR with sl pr pull,' \
+        'as a draft commit linked to it and on no branch, so a resubmit updates it.' \
         '' \
         '  --new         With @branch: create it from the local default branch,' \
         '                which scripts/pull has just synced.' \
@@ -427,8 +429,15 @@ if [ -n "$PR" ]; then
     exit 1
   }
   park_wip
+  if [ "$(git -C "$dir" config --get devroot.vcs || true)" = "sapling" ] \
+    && ! git -C "$dir" remote get-url upstream > /dev/null 2>&1; then
+    # sl pr pull links the commit to its PR, so a later sl pr submit updates
+    # that PR; a commit fetched any other way is submitted as a new one. The
+    # pull first makes the PR's ancestors on the default branch public.
+    say "pr       #$PR (sl pr pull)"
+    (cd "$dir" && sl pull --quiet && sl pr pull --goto "https://github.com/$TARGET_REPO/pull/$PR")
   # By URL: gh stack reads a bare number as a stack number first.
-  if gh extension list 2> /dev/null | grep -q 'github/gh-stack' \
+  elif gh extension list 2> /dev/null | grep -q 'github/gh-stack' \
     && (cd "$dir" && gh stack checkout "https://github.com/$TARGET_REPO/pull/$PR" < /dev/null > /dev/null 2>&1); then
     say "stack    PR #$PR checked out with its stack"
   else
