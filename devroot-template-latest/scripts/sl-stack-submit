@@ -14,7 +14,8 @@
 # it, and a rebase or a handover from another machine drops it. sl pr submit
 # then opens a second pull request for the same change. So opening a pull
 # request is opt-in: an unlinked commit is refused without --new, and with it
-# when it is titled like one of your open pull requests.
+# when it is a later version of the head of one of your open pull requests, or
+# is titled like one.
 #
 # Exit codes: 0 submitted, 1 refused, declined or failed, 2 usage, 3 no
 # terminal to confirm on.
@@ -34,7 +35,8 @@ usage() {
     'It opens a pull request only with --new: without it, a draft with no' \
     'linked pull request is refused, since sl would open one for it, a duplicate' \
     'when the change already has one. With --new, such a draft is still refused' \
-    'when its title matches one of your open pull requests.' \
+    'when it is the head of one of your open pull requests or a rewrite of it,' \
+    'or its title matches one.' \
     '' \
     '  <checkout>  Path to the checkout. Defaults to the current directory.' \
     '  --new       Open a pull request for each draft that has none. Only for a' \
@@ -93,9 +95,24 @@ repo=$(git remote get-url origin |
   echo "sl-stack-submit: origin is not a GitHub remote" >&2
   exit 1
 }
-# Tab-separated number, URL and title of each of your open pull requests.
+# Tab-separated number, URL, title and head commit of each of your open pull
+# requests.
 open_prs=$(gh pr list --repo "$repo" --author @me --state open --limit 200 \
-  --json number,url,title --jq '.[] | [.number, .url, .title] | @tsv')
+  --json number,url,title,headRefOid --jq '.[] | [.number, .url, .title, .headRefOid] | @tsv')
+
+# The open pull request whose head the commit is or was rewritten from, as
+# "#<number> <url>". Only a head that is in this checkout can be traced.
+pr_rewritten_into() {
+  local number url head
+  while IFS=$'\t' read -r number url _ head; do
+    # Without autopullcommits, sl fetches a head it lacks and leaves it as a
+    # visible draft.
+    if [ -n "$(sl --config ui.autopullcommits=false log --hidden -r "successors($head) & $1" -T '{node}' 2> /dev/null || true)" ]; then
+      echo "#$number $url"
+      return
+    fi
+  done <<< "$open_prs"
+}
 
 refuse=0
 duplicate=0
@@ -105,6 +122,12 @@ while read -r node author url title; do
     refuse=1
   fi
   if [ "$url" = - ]; then
+    match=$(pr_rewritten_into "$node")
+    if [ -n "$match" ]; then
+      echo "sl-stack-submit: $node has no linked pull request, but is a version of the head of $match; link it with: sl pr link -r $node ${match#* }" >&2
+      duplicate=1
+      continue
+    fi
     match=$(TITLE=$title awk -F '\t' '$3 == ENVIRON["TITLE"] { print "#" $1 " " $2 }' <<< "$open_prs")
     if [ -n "$match" ]; then
       echo "sl-stack-submit: $node has no linked pull request, but is titled like $match" >&2
