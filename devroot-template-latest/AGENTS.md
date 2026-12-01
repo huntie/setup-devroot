@@ -44,15 +44,32 @@ devroot/
 
 ### Making changes
 
-- Work that will land a commit in a checkout happens on a task branch, created before the first edit, except in a Sapling checkout of a shared repo (below). The name is brief kebab-case (`fix-flake-detection`, never `feature/…`). Reading and research need no branch.
-- The prefix follows the remote layout. On a fork, where `upstream` exists, the branch lives on your fork and takes no prefix. On a shared repo, where `origin` is the canonical repo and not yours, it takes `devroot.branchPrefix` from git config, else the owner prefix, `<you>/fix-flake-detection`; `checkout --new` adds it for you.
-- Start it with `scripts/pull`, then `scripts/checkout <owner/repo>@<name> --new`. Uncommitted work is no reason to stop or ask: `scripts/pull` parks it as a "WIP <date>" commit on the branch it sits on, where its task picks it up; never shelve, stash or discard it. When that work is this task's own and sits on the synced default branch, branch with `git switch -c <name>` instead, so the WIP commit comes along.
-- Multi-part work is a stack on that branch: `gh stack init <name>`, then `gh stack add` per layer, per the gh-stack skill. Stacked PRs are same-repository, so `origin` must be where the PRs open.
-- A repo with `devroot.vcs=sapling` in its git config commits with `sl`, and a stack there is `sl` commits on the task branch, submitted per the submit-stack skill. On a shared repo, where `origin` is canonical, Sapling takes no named task branch at all: commit drafts with `sl` on top of the synced default branch, and `scripts/sl-stack-submit`, never `sl pr submit` directly, pushes each PR from its own `pr<number>` branch; it pulls first, then refuses a stack holding another author's commit or a commit linked to a PR whose head is not a `pr<number>` branch. Work on a PR that already exists starts with `scripts/checkout <owner/repo>#<number>`, on any machine and whether or not its commit is local: it imports the PR's head as a draft linked to the PR, and only a linked commit updates its PR on submit, where any other is opened as a duplicate. Never bring a PR in with `gh pr checkout`, `git fetch` or a cherry-pick. Never create or push a `<prefix>/<name>` branch there, by `git switch -c` or `git push`; `checkout --new` refuses to. Run `sl` from inside the repo, never with `-R` or `--cwd`, or it caches another repo's remotes and identity. `sl goto` leaves the branch, so `git switch <branch>` before committing at the top. A PR to a branch other than the default, which `sl pr submit` cannot target, comes from a git-only clone, `scratch/<repo>-picks`, per the submit skill.
-- `devroot.vcs` and `devroot.branchPrefix` come from per-org includes in the user's gitconfig, or from one repo's local config for a choice that stays on one machine; `checkout --sapling` sets the former.
+- Work that will land a commit in a checkout happens on a task branch, created before the first edit. Reading and research need no branch.
+  - The name is brief kebab-case (`fix-flake-detection`, never `feature/…`).
+  - The prefix follows the remote layout. On a fork, where `upstream` exists, the branch lives on your fork and takes no prefix. On a shared repo, where `origin` is the canonical repo and not yours, it takes `devroot.branchPrefix` from git config, else the owner prefix, `<you>/fix-flake-detection`; `checkout --new` adds it for you.
+  - Start it with `scripts/pull`, then `scripts/checkout <owner/repo>@<name> --new`. Uncommitted work is no reason to stop or ask: `scripts/pull` parks it as a "WIP <date>" commit on the branch it sits on, where its task picks it up; never shelve, stash or discard it. When that work is this task's own and sits on the synced default branch, branch with `git switch -c <name>` instead, so the WIP commit comes along.
+  - A Sapling checkout of a shared repo takes no task branch (below).
 - A task that edits several checkouts uses the same branch name in each; that shared name is the logical branch, created in every checkout the task touches and named when reporting or opening PRs.
 - A plan names its branch in `overview.md`; a session resuming the plan lands on that branch in each checkout it lists rather than starting a new one.
 - This repo, `vault`, and `dotfiles` are main-only: they commit on `main` and never branch.
+- A checkout is committed to with git, unless its git config has `devroot.vcs=sapling`. That key and `devroot.branchPrefix` come from per-org includes in the user's gitconfig, or from one repo's local config for a choice that stays on one machine; `checkout --sapling` sets the former.
+
+### Git checkouts
+
+- Multi-part work is a stack on the task branch: `gh stack init <name>`, then `gh stack add` per layer, per the gh-stack skill. Stacked PRs are same-repository, so `origin` must be where the PRs open.
+
+### Sapling checkouts
+
+Where git config has `devroot.vcs=sapling`, commit with `sl`.
+
+- A stack is `sl` commits, one PR each, submitted per the submit-stack skill.
+- Run `sl` from inside the repo, never with `-R` or `--cwd`, or it caches another repo's remotes and identity.
+- On a fork, the commits sit on the task branch. `sl goto` leaves the branch, so `git switch <branch>` before committing at the top.
+- On a shared repo, where `origin` is canonical, there is no named task branch: commit drafts with `sl` on top of the synced default branch.
+  - Never create or push a `<prefix>/<name>` branch, by `git switch -c` or `git push`; `checkout --new` refuses to.
+  - `scripts/sl-stack-submit`, never `sl pr submit` directly, pushes each PR from its own `pr<number>` branch. It pulls first, then refuses a stack holding another author's commit, a commit linked to a PR whose head is not a `pr<number>` branch, or, without `--new`, a commit with no linked PR.
+  - Work on a PR that already exists starts with `scripts/checkout <owner/repo>#<number>`, on any machine and whether or not its commit is local: it imports the PR's head as a draft linked to the PR, and only a linked commit updates its PR on submit, where any other is opened as a duplicate. Never bring a PR in with `gh pr checkout`, `git fetch` or a cherry-pick.
+  - A PR to a branch other than the default, which `sl pr submit` cannot target, comes from a git-only clone, `scratch/<repo>-picks`, per the submit skill.
 
 ### Writing to the vault
 
