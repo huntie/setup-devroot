@@ -46,9 +46,6 @@ Alex 👨🏻‍💻\
 
 #### The main ideas
 
-1. **All work in one monorepo.** Don't think about what folder your sessions run in or adding a folder later.
-2. **Everything is portable.** New computer? One step: clone your devroot (particularly if you have dotfiles), then **start working**. devroot solves bringing your most current personal skills and context into every cloud a	gent run.
-3. **Agent independent knowledge graph** (pstack inspired). [Vault repo], and syncs instantly to every other chat.
 - **One development monorepo.** I often work across more than one open source repo to accomplish an idea. Agent sessions rooted at `~/devroot` are empowered to work across these. My `dotfiles` and agent skills can be maintained continuously in the same session.
 - **Shared config, skills, and context across machines.** One clone carries the entire setup to a Mac, a dev server, or a cloud agent environment. Skills load from the committed agent directories with no install step. `vault` is a live, intentionally updated knowledge base.
 - **Stacked version control and targeted FB-isms.** Scripts, skills, and IDE setup smoothing over daily workflows and a purposeful developer loop — for Git or [Sapling](https://sapling-scm.com/).
