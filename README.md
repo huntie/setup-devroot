@@ -4,10 +4,6 @@
 
 **One workspace for you and your agents.**
 
-<img width="250" src="https://github.com/user-attachments/assets/2fa0e819-8d8a-435c-bad9-f2f147984a1f" />
-
-[Rebuilding Meta's Dev Stack Out of Meta | React Native Live](https://www.youtube.com/live/zazUsINu9AQ?si=v33vCNORWM08H9D_&t=613)
-
 ## What is devroot?
 
 devroot is an opinionated dev setup built around one repo: a personal, private workspace where you and your agents do all your development work. It can replace your `~/Development` folder, or live anywhere you want.
