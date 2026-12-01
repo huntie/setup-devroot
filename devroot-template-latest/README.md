@@ -19,25 +19,24 @@ You will have initialized this repo at `~/devroot/` (or another location of your
 
 #### Getting started
 
-- **You should push this repo** to GitHub now, making that repo private.
-- Per machine, run `./scripts/setup` once (documented below).
+1. **You should push this repo** to GitHub now, making that repo private.
+2. Per machine, run `./scripts/setup` once (documented below).
     - If you have a `dotfiles` repo, this also clones it at `devroot/dotfiles`.
-- **All your work now lives here(!)**
-    - **Every agent session should start in `devroot/`.** Just ask to clone a repo and do work, and your agent will make it happen.
+3. **Start agent sessions in `devroot/`.** Just ask to clone a repo and do work, and your agent will make it happen.
     - Working repo checkouts (your actual projects) live in `devroot/projects/`. If using an IDE, `devroot.code-workspace` gives you one view across everything.
 
 #### Recommended
 
-- Run the `/setup-vault` skill (one time) to create the `vault` folder linked to your personal `<user>/vault` repo. This is how .
+- Run the `/setup-vault` skill (one time) to create the `vault` folder linked to your personal `<user>/vault` repo.
 
 #### This is your repo now(!)
 
-- Consider everything a starter layout, which can now evolve to suit your needs.
+- Consider everything a starter layout, which can be evolved to suit your needs.
 - Feel free to drop skills that aren't working for you, install others (`npx skills add`), or add your own scripts. The `vault` should naturally work for your needs over time.
 
 #### Maintaining devroot
 
-- [setup-devroot](https://github.com/huntie/setup-devroot) also includes an `/update-devroot` skill. Run this if you wish to compare and bring in any upstream changes from the latest version.
+- Use the `/update-devroot` skill. Run this if you wish to compare and bring in any upstream changes from the latest version.
 
 Happy shipping,\
 Alex 👨🏻‍💻\
@@ -47,6 +46,9 @@ Alex 👨🏻‍💻\
 
 #### The main ideas
 
+1. **All work in one monorepo.** Don't think about what folder your sessions run in or adding a folder later.
+2. **Everything is portable.** New computer? One step: clone your devroot (particularly if you have dotfiles), then **start working**. devroot solves bringing your most current personal skills and context into every cloud a	gent run.
+3. **Agent independent knowledge graph** (pstack inspired). [Vault repo], and syncs instantly to every other chat.
 - **One development monorepo.** I often work across more than one open source repo to accomplish an idea. Agent sessions rooted at `~/devroot` are empowered to work across these. My `dotfiles` and agent skills can be maintained continuously in the same session.
 - **Shared config, skills, and context across machines.** One clone carries the entire setup to a Mac, a dev server, or a cloud agent environment. Skills load from the committed agent directories with no install step. `vault` is a live, intentionally updated knowledge base.
 - **Stacked version control and targeted FB-isms.** Scripts, skills, and IDE setup smoothing over daily workflows and a purposeful developer loop — for Git or [Sapling](https://sapling-scm.com/).
@@ -116,16 +118,11 @@ And, with the **vault**, your workflow should **improve over time**, allowing yo
 
 ### Making and submitting changes
 
-By default, devroot is set up for **deep local work** with nothing committed by default (this can be changed with the `/autopilot` skill, and for cloud agents).
+By default, devroot is set up for **deep local work** with nothing committed by default (this can be changed with the `/autopilot` skill, or by updating `AGENTS.md`).
 
 Commits are made via natural language, which could be as small a nudge as: "build a commit stack that achieves X".
 
-The flow should feel familiar:
-
-- **Plan → Commit → Verify → Submit**  
-- **(→ Amend → Resubmit)** — as needed for PR feedback.
-
-**Submitting commits** (creating PRs) via the `/submit` skill is a more opinionated step where devroot adds some useful wiring.
+**Submitting commits** (creating PRs) via the `/submit` skill is an opinionated step where devroot adds some useful wiring.
 
 - Local commits are built with `/commit-msg` and `/test-plan`, skills which build a high quality commit message body with the template `## Summary`, `## Test Plan` (separating motivation from evidence).
 - When submitted, each commit body is lifted to the created Pull Request (local commits become title-only). Given your agent has an authenticated `gh` CLI, the remote PR then becomes the source of truth for subsequent description edits.
@@ -133,12 +130,6 @@ The flow should feel familiar:
 #### Optional: Using Sapling
 
 This workflow works particularly well with [Sapling](https://sapling-scm.com/), offering [ISL](https://marketplace.visualstudio.com/items?itemName=meta.sapling-scm) in VS Code and local stacked commits. To switch, clone a target project using `--sapling`; agents can remember this via `vault`.
-
-#### Autopilot mode
-
-With `/autopilot` (intended for faster/private projects without formal PRs):
-
-- **Ask → (Commits) → Push**
 
 ## User reference
 
