@@ -183,4 +183,4 @@ Here are the skills you might choose to manually invoke:
 | `/submit`, `/submit-stack` | Open the current commit, or stack of commits, as GitHub PRs. Local commit bodies are lifted into each remote PR, which becomes the source of truth thereafter. |
 | `/trace-flow` | Add tagged log statements to systematically trace an end-to-end flow. |
 
-Refer to the full [`huntie/skills`](https://github.com/huntie/skills) list in `skills-lock.json` to inspect all skills, which you can fork to `devroot/skills/` by copying!
+Refer to the full [`huntie/devroot-skills`](https://github.com/huntie/devroot-skills) list in `skills-lock.json` to inspect all skills, which you can fork to `devroot/skills/` by copying!
