@@ -115,9 +115,9 @@ And, with the **vault**, your workflow should **improve over time**, allowing yo
 
 ### Making and submitting changes
 
-By default, devroot is set up for **deep local work** with nothing committed by default (this can be changed with the `/autopilot` skill, or by updating `AGENTS.md`).
+By default, devroot is set up for **deep local work**: finished work is committed on a task branch without asking, and nothing is pushed until asked. Unfinished work is committed with a `[WIP]` title, renamed before a push. Ask to "try this locally" to keep a change uncommitted.
 
-Commits are made via natural language, which could be as small a nudge as: "build a commit stack that achieves X".
+A stack is as small a nudge away as: "build a commit stack that achieves X".
 
 **Submitting commits** (creating PRs) via the `/submit` skill is an opinionated step where devroot adds some useful wiring.
 

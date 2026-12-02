@@ -44,6 +44,7 @@ devroot/
 
 ### Making changes
 
+- Commit by default. A task that edits a checkout ends with its work committed, without being asked: on the task branch, or on `main` in a main-only repo. Leave work uncommitted only when told to, or when the ask is to try something locally ("try this out"). Unfinished work is committed too, its title prefixed `[WIP]`; drop the prefix before the commit is pushed. Pushing and opening a PR remain explicit asks.
 - Work that will land a commit in a checkout happens on a task branch, created before the first edit. Reading and research need no branch.
   - The name is brief kebab-case (`fix-flake-detection`, never `feature/…`).
   - The prefix follows the remote layout. On a fork, where `upstream` exists, the branch lives on your fork and takes no prefix. On a shared repo, where `origin` is the canonical repo and not yours, it takes `devroot.branchPrefix` from git config, else the owner prefix, `<you>/fix-flake-detection`; `checkout --new` adds it for you.
