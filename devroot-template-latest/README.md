@@ -123,6 +123,7 @@ A stack is as small a nudge away as: "build a commit stack that achieves X".
 
 - Local commits are built with `/commit-msg` and `/test-plan`, skills which build a high quality commit message body with the template `## Summary`, `## Test Plan` (separating motivation from evidence).
 - A small change, or a repo whose history is titles alone, gets a title and at most two sentences.
+- Test plans are the default, and optional: delete the `test-plan` skill or say so in `AGENTS.md`, and a PR description is then the commit body as written, with no `## Summary` and `## Test Plan` sections.
 - When submitted, each commit body is lifted to the created Pull Request (local commits become title-only). Given your agent has an authenticated `gh` CLI, the remote PR then becomes the source of truth for subsequent description edits.
 
 #### Optional: Using Sapling
