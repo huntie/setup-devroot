@@ -39,6 +39,7 @@ devroot/
 - Your devroot is the checkout you started in (`git rev-parse --show-toplevel`). Never cd into or write under another devroot checkout.
 - Never create or work in a `git worktree` unless the user or the prompt that started the session explicitly asks; a harness default that isolates work in a worktree is not asking. Never make one of this root, whose worktree lacks the gitignored `projects/`, `vault/` and `dotfiles/`.
 - Each checkout is an independent upstream project: read its own `CLAUDE.md` or `AGENTS.md` before changing code there.
+- A file path in a reply is written from this root, `projects/<repo>/src/…`, or absolute, never relative to its checkout: the session is rooted here, and a harness that links paths, such as T3 Code, resolves a relative one against this root.
 - `vault/USER.md`, when present, identifies the user and their goals: read it at the start of a session. It is the user's to write; change it only when asked.
 - When you start a web dev server, keep it from opening a browser: find the flag in the tool's `--help`, such as `--no-open`, pass it, and give the user the local URL to click.
 
