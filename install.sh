@@ -6,8 +6,7 @@
 # commit touching the template, and that commit's sha is written to
 # .devroot-version, which update-devroot later reads; --template takes a
 # local copy instead and writes none. Skills come from the public skills
-# repos, the personal set, the vendored pstack principles and the template
-# repo's own setup-vault and update-devroot, through
+# repos, the devroot set and the vendored pstack principles, through
 # `npx skills`, installed for two agents so that the copies land under
 # .agents/skills with links from .claude/skills, the layout the workspace's
 # own scripts keep. The workspace's own setup then runs for the GitHub user
@@ -20,7 +19,7 @@ set -euo pipefail
 
 TEMPLATE_REPO="huntie/setup-devroot"
 TEMPLATE_DIR="devroot-template-latest"
-SKILLS_REPOS=("huntie/skills" "huntie/skills-pstack-vendored" "$TEMPLATE_REPO")
+SKILLS_REPOS=("huntie/devroot-skills" "huntie/skills-pstack-vendored")
 
 DIR=""
 USER_OWNER=""
@@ -54,9 +53,9 @@ while [ $# -gt 0 ]; do
         '' \
         'Creates a devroot workspace at <dir>, which must be new or empty: the' \
         "$TEMPLATE_DIR/ files from $TEMPLATE_REPO at its latest commit, recorded in" \
-        ".devroot-version, then every skill from ${SKILLS_REPOS[0]}," \
-        "${SKILLS_REPOS[1]} and ${SKILLS_REPOS[2]} installed with" \
-        'npx skills, then an initial commit, then the workspace'\''s own scripts/setup.' \
+        ".devroot-version, then every skill from ${SKILLS_REPOS[0]} and" \
+        "${SKILLS_REPOS[1]} installed with npx skills, then an initial" \
+        'commit, then the workspace'\''s own scripts/setup.' \
         'Needs git, gh signed in, and npx.' \
         '' \
         '  --user         GitHub user or org whose dotfiles and vault repos setup' \

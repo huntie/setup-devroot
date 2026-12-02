@@ -44,7 +44,7 @@ bash "$TMPDIR/devroot-install.sh" <path> --user <user>
 The script does the following:
 
 - Fetches `devroot-template-latest/` from `huntie/setup-devroot` at its latest commit, and records that commit in `.devroot-version`, which `/update-devroot` reads later.
-- Installs the skills from `huntie/skills`, `huntie/skills-pstack-vendored` and `huntie/setup-devroot` into the workspace's agent directories.
+- Installs the skills from `huntie/devroot-skills` and `huntie/skills-pstack-vendored` into the workspace's agent directories.
 - Writes the initial commit.
 - Runs the workspace's own `scripts/setup`.
 
