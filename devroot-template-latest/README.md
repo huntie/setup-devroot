@@ -122,7 +122,7 @@ A stack is as small a nudge away as: "build a commit stack that achieves X".
 **Submitting commits** (creating PRs) via the `/submit` skill is an opinionated step where devroot adds some useful wiring.
 
 - Local commits are built with `/commit-msg` and `/test-plan`, skills which build a high quality commit message body with the template `## Summary`, `## Test Plan` (separating motivation from evidence).
-- A small change, or a repo whose history is titles alone, gets `/commit-msg-lite` instead: a title, and at most two sentences under it. Both skills are optional; delete either if it does not fit how you commit.
+- A small change, or a repo whose history is titles alone, gets a title and at most two sentences.
 - When submitted, each commit body is lifted to the created Pull Request (local commits become title-only). Given your agent has an authenticated `gh` CLI, the remote PR then becomes the source of truth for subsequent description edits.
 
 #### Optional: Using Sapling
