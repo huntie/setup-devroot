@@ -55,3 +55,10 @@ devroot/
     USER.md              # Optional: Who you are and your goals
     COMMITTING_POLICY.md # How sessions commit here
 ```
+
+## Contributing
+
+devroot is an opinionated stack intended as a model / starting point for others, although I consider the public template to be in a stable state. If you have a bug fix or suggestion, please file issues or PRs to the appropriate repo.
+
+- Template: [huntie/setup-devroot](https://github.com/huntie/setup-devroot) (this repo)
+- Skills: [huntie/devroot-skills](https://github.com/huntie/devroot-skills)
